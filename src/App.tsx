@@ -19,8 +19,27 @@ const fadeUp = {
   transition: { duration: 0.8, ease },
 };
 
-const navLinks = ["Work", "Studio", "Services", "Journal", "Contact"];
+type Page = "work" | "studio" | "services" | "journal" | "contact";
+
+const navLinks: { label: string; page: Page }[] = [
+  { label: "Work", page: "work" },
+  { label: "Studio", page: "studio" },
+  { label: "Services", page: "services" },
+  { label: "Journal", page: "journal" },
+  { label: "Contact", page: "contact" },
+];
+
 const logos = ["Aeon", "Vela", "Apex", "Orbit", "Zeno"];
+
+const showreelUrl =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4";
+
+function scrollToPage(page: Page) {
+  const el = document.getElementById(page);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+  }
+}
 
 export default function App() {
   return (
@@ -36,23 +55,29 @@ export default function App() {
         <div className="relative z-10 flex flex-col h-full">
           {/* Navbar */}
           <nav className="fixed top-4 left-0 right-0 z-50 flex items-center justify-between px-8 lg:px-16">
-            <div className="liquid-glass h-12 w-12 rounded-full flex items-center justify-center font-heading italic text-2xl text-white">
+            <a
+              href="#"
+              className="liquid-glass h-12 w-12 rounded-full flex items-center justify-center font-heading italic text-2xl text-white"
+            >
               a
-            </div>
+            </a>
             <div className="hidden md:flex items-center liquid-glass rounded-full px-1.5 py-1.5 gap-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link}
-                  href="#"
+              {navLinks.map(({ label, page }) => (
+                <button
+                  key={label}
+                  onClick={() => scrollToPage(page)}
                   className="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors duration-200"
                 >
-                  {link}
-                </a>
+                  {label}
+                </button>
               ))}
-              <button className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full text-sm font-medium font-body hover:opacity-90 transition-opacity">
+              <a
+                href="mailto:hello@kimiagent.studio"
+                className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-full text-sm font-medium font-body hover:opacity-90 transition-opacity"
+              >
                 Start a Project
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
             <div className="h-12 w-12" />
           </nav>
@@ -94,14 +119,22 @@ export default function App() {
               {...fadeUp}
               transition={{ ...fadeUp.transition, delay: 1.1 }}
             >
-              <button className="liquid-glass-strong rounded-full px-5 py-2.5 flex items-center gap-2 text-sm font-medium font-body hover:opacity-90 transition-opacity">
+              <a
+                href="mailto:hello@kimiagent.studio"
+                className="liquid-glass-strong rounded-full px-5 py-2.5 flex items-center gap-2 text-sm font-medium font-body hover:opacity-90 transition-opacity"
+              >
                 Start a Project
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
-              <button className="flex items-center gap-2 text-sm font-medium font-body text-white/80 hover:text-white transition-colors">
+              </a>
+              <a
+                href={showreelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm font-medium font-body text-white/80 hover:text-white transition-colors"
+              >
                 <Play className="w-4 h-4" />
                 Watch Showreel
-              </button>
+              </a>
             </motion.div>
 
             <motion.div
@@ -156,7 +189,10 @@ export default function App() {
       </section>
 
       {/* ─── CAPABILITIES ─── */}
-      <section className="min-h-screen overflow-hidden bg-black relative">
+      <section
+        id="services"
+        className="min-h-screen overflow-hidden bg-black relative"
+      >
         <FadingVideo
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_093722_ccfc7ebf-182f-419f-8a62-2dc02db7dd9d.mp4"
           className="absolute inset-0 w-full h-full object-cover z-0"
@@ -261,6 +297,61 @@ export default function App() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ─── WORK ─── */}
+      <section id="work" className="min-h-screen bg-black flex items-center justify-center px-8">
+        <div className="text-center">
+          <p className="text-sm font-body text-white/60 mb-4">// Work</p>
+          <h2 className="font-heading italic text-5xl md:text-7xl tracking-[-2px] text-white">
+            Selected Projects
+          </h2>
+          <p className="text-white/50 font-body text-sm mt-4 max-w-md mx-auto">
+            Portfolio coming soon.
+          </p>
+        </div>
+      </section>
+
+      {/* ─── STUDIO ─── */}
+      <section id="studio" className="min-h-screen bg-black flex items-center justify-center px-8">
+        <div className="text-center">
+          <p className="text-sm font-body text-white/60 mb-4">// Studio</p>
+          <h2 className="font-heading italic text-5xl md:text-7xl tracking-[-2px] text-white">
+            About the Studio
+          </h2>
+          <p className="text-white/50 font-body text-sm mt-4 max-w-md mx-auto">
+            Story and philosophy coming soon.
+          </p>
+        </div>
+      </section>
+
+      {/* ─── JOURNAL ─── */}
+      <section id="journal" className="min-h-screen bg-black flex items-center justify-center px-8">
+        <div className="text-center">
+          <p className="text-sm font-body text-white/60 mb-4">// Journal</p>
+          <h2 className="font-heading italic text-5xl md:text-7xl tracking-[-2px] text-white">
+            Thoughts & Insights
+          </h2>
+          <p className="text-white/50 font-body text-sm mt-4 max-w-md mx-auto">
+            Articles coming soon.
+          </p>
+        </div>
+      </section>
+
+      {/* ─── CONTACT ─── */}
+      <section id="contact" className="min-h-screen bg-black flex items-center justify-center px-8">
+        <div className="text-center">
+          <p className="text-sm font-body text-white/60 mb-4">// Contact</p>
+          <h2 className="font-heading italic text-5xl md:text-7xl tracking-[-2px] text-white">
+            Let's Work Together
+          </h2>
+          <a
+            href="mailto:hello@kimiagent.studio"
+            className="inline-block mt-6 liquid-glass-strong rounded-full px-6 py-3 text-sm font-medium font-body text-white hover:opacity-90 transition-opacity"
+          >
+            hello@kimiagent.studio
+          </a>
         </div>
       </section>
     </main>
